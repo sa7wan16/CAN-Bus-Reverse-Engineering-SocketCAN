@@ -118,7 +118,13 @@ The speed signal is encoded as `km/h × 148`:
 speed_kmh = ((byte2 << 8) | byte1) / 148
 ```
 
-Both fields were plotted over time with `plot_can.py` (raw values, then speed scaled to km/h).
+Both fields were plotted over time with `plot_can.py`. The raw 16-bit fields show the speed word (bytes 1–2) tracking the vehicle's motion while the counter word (bytes 5–6) climbs in a repeating sawtooth:
+
+![Raw 0x5A0 fields: speed word vs counter word](figures/5A0_raw_fields.png)
+
+Dividing the speed word by 148 gives the speed in km/h:
+
+![Decoded speed over time](figures/5A0_speed_kmh.png)
 
 **Result: maximum speed of ≈ 64.40 km/h, reached at frame index 1384 of `0x5A0`.**
 
@@ -136,7 +142,12 @@ Both fields were plotted over time with `plot_can.py` (raw values, then speed sc
 .
 ├── README.md
 ├── CAN-protocol-lab-handout.pdf     # lab assignment / task description
-└── CAN-protocol-analysis-report.pdf # full report with commands, screenshots, and results
+├── CAN-protocol-analysis-report.pdf # full report with commands, screenshots, and results
+├── figures/
+│   ├── 5A0_raw_fields.png           # raw 16-bit speed word vs counter word
+│   └── 5A0_speed_kmh.png            # decoded speed over time (max 64.40 km/h)
+└── logs/
+    └── candump-vcan0.log            # SocketCAN capture replayed and analysed
 ```
 
 ## Tooling
